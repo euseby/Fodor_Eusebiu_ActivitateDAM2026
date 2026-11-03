@@ -9,6 +9,7 @@ import android.widget.ListView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -18,7 +19,9 @@ import java.util.ArrayList;
 
 public class ListaEcrane extends AppCompatActivity {
     private ArrayList<Ecran> listaEcrane;
-    private ArrayAdapter<Ecran> adapter;
+    //private ArrayAdapter<Ecran> adapter;
+    private EcranAdapter adapter;
+    private int pozitieModificata;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,21 +36,33 @@ public class ListaEcrane extends AppCompatActivity {
         ListView listView = findViewById(R.id.lvEcrane);
         Intent intent = getIntent();
         if(intent.hasExtra("ListaEcrane")){
-            listaEcrane = (ArrayList<Ecran>) intent.getSerializableExtra("ListaEcrane");
+            listaEcrane = intent.getParcelableArrayListExtra("ListaEcrane");
         }
         else {
             listaEcrane = new ArrayList<>();
         }
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, listaEcrane);
-        listView.setAdapter(adapter);
+        //adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, listaEcrane);
+        //listView.setAdapter(adapter);
 
+        adapter = new EcranAdapter(listaEcrane,getApplicationContext(),R.layout.item_ecran);
+        listView.setAdapter(adapter);
+//        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+//            @Override
+//            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+//                Ecran ecranSelectat = listaEcrane.get(position);
+//                Toast.makeText(ListaEcrane.this, "Selectat:\n" + ecranSelectat.toString(), Toast.LENGTH_SHORT).show();
+//            }
+//        });
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Ecran ecranSelectat = listaEcrane.get(position);
-                Toast.makeText(ListaEcrane.this, "Selectat:\n" + ecranSelectat.toString(), Toast.LENGTH_SHORT).show();
+                Intent intentModifica = new Intent(getApplicationContext(), AdaugaEcran.class);
+                intentModifica.putExtra("ecran_editare",listaEcrane.get(position));
+                pozitieModificata = position;
+                startActivityForResult(intentModifica,209);
             }
         });
+
         listView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
@@ -59,6 +74,20 @@ public class ListaEcrane extends AppCompatActivity {
             }
         });
     }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if(resultCode == RESULT_OK){
+            if(requestCode == 209 && data!=null){
+                listaEcrane.set(pozitieModificata,(Ecran) data.getSerializableExtra("OBIECT_NOU"));
+                adapter.notifyDataSetChanged();
+                trimiteListaInapoi();
+                Toast.makeText(this,"Ecran modificat",Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
     private void trimiteListaInapoi(){
         Intent resultIntent = new Intent();
         resultIntent.putExtra("LISTA_MODIFICATA",listaEcrane);

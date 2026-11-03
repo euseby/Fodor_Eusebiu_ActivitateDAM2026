@@ -43,14 +43,14 @@ public class MainActivity extends AppCompatActivity {
         super.onActivityResult(reqCode, resCode, data);
         if(reqCode == COD_CERERE_ADAUGA && resCode == RESULT_OK){
             if(data!=null){
-                Ecran ecranPrimit = (Ecran) data.getSerializableExtra("OBIECT_NOU");
+                Ecran ecranPrimit = (Ecran) data.getParcelableExtra("OBIECT_NOU");
                 listaEcrane.add(ecranPrimit);
                 Toast.makeText(this,"Salvat:\n"+ecranPrimit.toString(),Toast.LENGTH_LONG).show();
             }
         }
         if(reqCode == COD_CERERE_LISTA && resCode == RESULT_OK ){
             if(data!=null){
-                listaEcrane = (ArrayList<Ecran>) data.getSerializableExtra("LISTA_MODIFICATA");
+                listaEcrane = data.getParcelableArrayListExtra("LISTA_MODIFICATA");
             }
         }
     }

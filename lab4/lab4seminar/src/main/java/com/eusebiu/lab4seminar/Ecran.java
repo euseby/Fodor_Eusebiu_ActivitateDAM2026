@@ -1,8 +1,11 @@
 package com.eusebiu.lab4seminar;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import java.io.Serializable;
 
-public class Ecran implements Serializable {
+public class Ecran implements Parcelable {
     private String producator;
     private boolean esteOled;
     private String format;
@@ -19,6 +22,90 @@ public class Ecran implements Serializable {
         this.esteSmart = esteSmart;
     }
 
+    protected Ecran(Parcel in) {
+        producator = in.readString();
+        esteOled = in.readByte() != 0;
+        format = in.readString();
+        rezolutie = in.readString();
+        rating = in.readFloat();
+        esteSmart = in.readByte() != 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(producator);
+        dest.writeByte((byte) (esteOled ? 1 : 0));
+        dest.writeString(format);
+        dest.writeString(rezolutie);
+        dest.writeFloat(rating);
+        dest.writeByte((byte) (esteSmart ? 1 : 0));
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public static final Creator<Ecran> CREATOR = new Creator<Ecran>() {
+        @Override
+        public Ecran createFromParcel(Parcel in) {
+            return new Ecran(in);
+        }
+
+        @Override
+        public Ecran[] newArray(int size) {
+            return new Ecran[size];
+        }
+    };
+
+    public String getProducator() {
+        return producator;
+    }
+
+    public void setProducator(String producator) {
+        this.producator = producator;
+    }
+
+    public boolean isEsteOled() {
+        return esteOled;
+    }
+
+    public void setEsteOled(boolean esteOled) {
+        this.esteOled = esteOled;
+    }
+
+    public String getFormat() {
+        return format;
+    }
+
+    public void setFormat(String format) {
+        this.format = format;
+    }
+
+    public String getRezolutie() {
+        return rezolutie;
+    }
+
+    public void setRezolutie(String rezolutie) {
+        this.rezolutie = rezolutie;
+    }
+
+    public float getRating() {
+        return rating;
+    }
+
+    public void setRating(float rating) {
+        this.rating = rating;
+    }
+
+    public boolean isEsteSmart() {
+        return esteSmart;
+    }
+
+    public void setEsteSmart(boolean esteSmart) {
+        this.esteSmart = esteSmart;
+    }
+
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder("Ecran{");
@@ -31,4 +118,5 @@ public class Ecran implements Serializable {
         sb.append('}');
         return sb.toString();
     }
+
 }
