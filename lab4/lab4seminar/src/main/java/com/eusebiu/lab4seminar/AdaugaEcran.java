@@ -30,6 +30,39 @@ public class AdaugaEcran extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        Intent intent = getIntent();
+        if (intent.hasExtra("LISTA_MODIFICATA")) {
+            Ecran ecranDeModificat = intent.getParcelableExtra("LISTA_MODIFICATA");
+
+            if (ecranDeModificat != null) {
+                EditText etProducator = findViewById(R.id.etProducator);
+                CheckBox cbOled = findViewById(R.id.cbOled);
+                RadioGroup rgFormat = findViewById(R.id.rgFormat);
+                Spinner spinnerRezolutie = findViewById(R.id.spinnerRezolutie);
+                Switch switchSmart = findViewById(R.id.switchSmart);
+                RatingBar ratingBar = findViewById(R.id.ratingBar);
+
+                etProducator.setText(ecranDeModificat.getProducator());
+                cbOled.setChecked(ecranDeModificat.isEsteOled());
+                switchSmart.setChecked(ecranDeModificat.isEsteSmart());
+                ratingBar.setRating(ecranDeModificat.getRating());
+
+                for (int i = 0; i < rgFormat.getChildCount(); i++) {
+                    RadioButton rb = (RadioButton) rgFormat.getChildAt(i);
+                    if (rb.getText().toString().equals(ecranDeModificat.getFormat())) {
+                        rb.setChecked(true);
+                        break;
+                    }
+                }
+
+                for (int i = 0; i < spinnerRezolutie.getCount(); i++) {
+                    if (spinnerRezolutie.getItemAtPosition(i).toString().equals(ecranDeModificat.getRezolutie())) {
+                        spinnerRezolutie.setSelection(i);
+                        break;
+                    }
+                }
+            }
+        }
     }
     public void salveazaDatele(View view){
         EditText etProducator = findViewById(R.id.etProducator);

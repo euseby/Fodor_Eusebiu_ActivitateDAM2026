@@ -57,7 +57,7 @@ public class ListaEcrane extends AppCompatActivity {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 Intent intentModifica = new Intent(getApplicationContext(), AdaugaEcran.class);
-                intentModifica.putExtra("ecran_editare",listaEcrane.get(position));
+                intentModifica.putExtra("LISTA_MODIFICATA",listaEcrane.get(position));
                 pozitieModificata = position;
                 startActivityForResult(intentModifica,209);
             }
@@ -80,7 +80,7 @@ public class ListaEcrane extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if(resultCode == RESULT_OK){
             if(requestCode == 209 && data!=null){
-                listaEcrane.set(pozitieModificata,(Ecran) data.getSerializableExtra("OBIECT_NOU"));
+                listaEcrane.set(pozitieModificata,(Ecran) data.getParcelableExtra("OBIECT_NOU"));
                 adapter.notifyDataSetChanged();
                 trimiteListaInapoi();
                 Toast.makeText(this,"Ecran modificat",Toast.LENGTH_LONG).show();
