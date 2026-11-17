@@ -6,6 +6,8 @@
     <string name="detalii_ecran">Detalii ecran</string>
     <string name="producator">Producator</string>
     <string name="estesmart">esteSmart</string>
+    <string name="imagini">Imagini</string>
+    <string name="vezi_lista">Vezi Lista</string>
     <string-array name="rezolutii_array">
         <item>1080p Full HD</item>
         <item>1440p Quad HD</item>
