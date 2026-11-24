@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">lab9</string>
+    <string name="vremea">Vremea</string>
+    <string name="numele_ora_ului">Numele orașului</string>
+    <string name="caut_vremea">Caută vremea</string>
+    <string name="trimite_datele">Trimite datele</string>
+    <string-array name="zile">
+        <item>1 zi</item>
+        <item>5 zile</item>
+    </string-array>
+</resources>
