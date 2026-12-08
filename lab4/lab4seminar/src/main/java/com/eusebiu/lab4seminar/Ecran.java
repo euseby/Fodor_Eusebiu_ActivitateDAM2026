@@ -3,16 +3,23 @@ package com.eusebiu.lab4seminar;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import java.io.Serializable;
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
+@Entity(tableName = "ecrane")
 public class Ecran implements Parcelable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String producator;
     private boolean esteOled;
     private String format;
     private String rezolutie;
     private float rating;
     private boolean esteSmart;
-
+    public Ecran(){}
+    @Ignore
     public Ecran(String producator,boolean esteOled, String format, String rezolutie, float rating, boolean esteSmart){
         this.producator = producator;
         this.esteOled = esteOled;
@@ -22,6 +29,7 @@ public class Ecran implements Parcelable {
         this.esteSmart = esteSmart;
     }
 
+    @Ignore
     protected Ecran(Parcel in) {
         producator = in.readString();
         esteOled = in.readByte() != 0;
@@ -105,7 +113,12 @@ public class Ecran implements Parcelable {
     public void setEsteSmart(boolean esteSmart) {
         this.esteSmart = esteSmart;
     }
-
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder("Ecran{");

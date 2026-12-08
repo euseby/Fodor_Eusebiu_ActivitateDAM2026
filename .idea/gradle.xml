@@ -9,9 +9,13 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/extrafacultate" />
             <option value="$PROJECT_DIR$/lab2" />
             <option value="$PROJECT_DIR$/lab4" />
             <option value="$PROJECT_DIR$/lab4/lab4seminar" />
+            <option value="$PROJECT_DIR$/lab9" />
+            <option value="$PROJECT_DIR$/pregtest" />
+            <option value="$PROJECT_DIR$/pregtestex" />
           </set>
         </option>
       </GradleProjectSettings>

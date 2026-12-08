@@ -10,8 +10,18 @@
         android:theme="@style/Theme.Fodor_Eusebiu_ActivitateDAM2026">
         <activity
             android:name=".MainActivity"
-            android:exported="true"
+            android:exported="false"
             android:windowSoftInputMode="adjustResize">
+        </activity>
+        <activity
+            android:name=".AdaugaInregistrare"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize">
+        </activity>
+        <activity
+            android:name=".ListaInregistrariActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

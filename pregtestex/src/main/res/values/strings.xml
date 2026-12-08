@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">pregTestEx</string>
+    <string name="adauga_film">Adauga Film</string>
+    <string name="vezi_filme">Vezi Filme</string>
+    <string name="friday13">Friday13</string>
+    <string name="_1998">1998</string>
+    <string name="_3d">3D</string>
+    <string name="_19_89">19.89</string>
+    <string name="salveaza">Salveaza</string>
 </resources>

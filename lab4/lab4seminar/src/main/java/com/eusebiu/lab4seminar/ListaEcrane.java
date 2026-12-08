@@ -14,14 +14,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.room.Room;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ListaEcrane extends AppCompatActivity {
     private ArrayList<Ecran> listaEcrane;
     //private ArrayAdapter<Ecran> adapter;
     private EcranAdapter adapter;
     private int pozitieModificata;
+    private EcranDAO dao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,14 +36,17 @@ public class ListaEcrane extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        EcranDatabase db = Room.databaseBuilder(getApplicationContext(), EcranDatabase.class, "ecrane.db")
+                .allowMainThreadQueries()
+                .build();
+        dao = db.ecranDAO();
         ListView listView = findViewById(R.id.lvEcrane);
-        Intent intent = getIntent();
-        if(intent.hasExtra("ListaEcrane")){
-            listaEcrane = intent.getParcelableArrayListExtra("ListaEcrane");
-        }
-        else {
-            listaEcrane = new ArrayList<>();
-        }
+
+        listaEcrane = new ArrayList<>(dao.getAll());
+        Toast.makeText(this, "Ecrane in baza de date: " + dao.count(), Toast.LENGTH_SHORT).show();
+
+        List<Ecran> rezultat = dao.getByProducator("samsung");
+        Toast.makeText(this, "Ecrane Samsung: " + rezultat.size(), Toast.LENGTH_SHORT).show();
         //adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, listaEcrane);
         //listView.setAdapter(adapter);
 
@@ -66,6 +72,7 @@ public class ListaEcrane extends AppCompatActivity {
         listView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                dao.delete(listaEcrane.get(position));
                 listaEcrane.remove(position);
                 adapter.notifyDataSetChanged();
                 trimiteListaInapoi();
@@ -80,7 +87,12 @@ public class ListaEcrane extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if(resultCode == RESULT_OK){
             if(requestCode == 209 && data!=null){
-                listaEcrane.set(pozitieModificata,(Ecran) data.getParcelableExtra("OBIECT_NOU"));
+                //listaEcrane.set(pozitieModificata,(Ecran) data.getParcelableExtra("OBIECT_NOU"));
+                Ecran ecranModificat = data.getParcelableExtra("OBIECT_NOU");
+                ecranModificat.setId(listaEcrane.get(pozitieModificata).getId());
+                dao.update(ecranModificat);
+                listaEcrane.set(pozitieModificata, ecranModificat);
+
                 adapter.notifyDataSetChanged();
                 trimiteListaInapoi();
                 Toast.makeText(this,"Ecran modificat",Toast.LENGTH_LONG).show();

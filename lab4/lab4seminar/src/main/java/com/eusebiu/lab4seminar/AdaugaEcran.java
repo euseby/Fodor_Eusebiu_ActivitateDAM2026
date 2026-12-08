@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.room.Room;
 
 public class AdaugaEcran extends AppCompatActivity {
 
@@ -83,6 +84,14 @@ public class AdaugaEcran extends AppCompatActivity {
         float rating = ratingBar.getRating();
 
         Ecran ecranNou = new Ecran(producator,esteOled,format,rezolutie,rating,esteSmart);
+        //adaugare obiect ce nu este modificat in bd.
+        if(!getIntent().hasExtra("LISTA_MODIFICATA")){
+            EcranDatabase db = Room.databaseBuilder(getApplicationContext(),EcranDatabase.class,"ecrane.db")
+                    .allowMainThreadQueries()
+                    .build();
+            long idNou = db.ecranDAO().insert(ecranNou);
+            ecranNou.setId((int) idNou);
+        }
         Intent intentReturn = new Intent();
         intentReturn.putExtra("OBIECT_NOU",ecranNou);
         setResult(RESULT_OK,intentReturn);

@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">ExtraFacultate</string>
+    <string name="nume">Nume</string>
+    <string name="domeniu">Domeniu</string>
+    <string name="bugetata">Bugetata</string>
+    <string name="medie_double">Medie(double)</string>
+    <string name="adaugafacultate">AdaugaFacultate</string>
+    <string name="adaug_facultate">Adaugă Facultate</string>
 </resources>

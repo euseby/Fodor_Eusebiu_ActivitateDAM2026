@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">PregTest</string>
+    <string name="adauga_student">Adauga Student</string>
+    <string name="vezi_lista">Vezi Lista</string>
+    <string name="specializare">Specializare</string>
+    <string name="medie">Medie</string>
+    <string name="an_de_studiu">An de studiu</string>
+    <string name="integralist">Integralist</string>
+    <string name="nume">Nume</string>
+    <string name="salveaza">Salveaza</string>
+    <string name="student_integralist">Student Integralist</string>
 </resources>
